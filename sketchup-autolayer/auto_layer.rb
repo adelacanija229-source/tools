@@ -158,6 +158,8 @@ module Antigravity
       toolbar.add_item(map_cmd)
 
       toolbar.restore
+      # 처음 설치한 사용자는 켜둔 상태가 없어 restore만으로는 툴바가 보이지 않습니다.
+      toolbar.show if toolbar.get_last_state == TB_NEVER_SHOWN
 
       file_loaded(__FILE__)
     end
